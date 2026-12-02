@@ -7,7 +7,6 @@ Shows track producers directly in the Spotify player bar using the Genius API. S
 ## Installation
 
 ### Via Spicetify Marketplace
-*Once published:*
 1. Open Spicetify Marketplace.
 2. Search for `Genius Producers`.
 3. Click Install.
