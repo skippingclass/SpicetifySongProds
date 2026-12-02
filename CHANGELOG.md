@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0
+- **Spotify 1.3.8+ Compatibility (`now-playing-widget-v2`):** Full support for Spotify's new `[data-testid="now-playing-bar"]` and `[data-testid="now-playing-widget-v2"]` architecture without relying on volatile hashed CSS classes or removed `.main-nowPlayingBar-container` / `.main-trackInfo-name` selectors.
+- **Accurate Positioning & React Remount Recovery:** Sets `Below artist name` as the default placement, automatically restores exact `above` / `between` / `below` order when Spotify's React reconciler remounts track title nodes, and adds proper CSS Grid area placement for legacy `.main-trackInfo-container` layouts.
+- **Now Playing View Sidebar Isolation:** Scopes DOM lookup strictly to the bottom player bar so producer credits never inject into the right-hand Now Playing View panel.
+- **Proxy Authorization Fix:** Fixed missing `Authorization: Bearer` header on `/songs/{id}` requests when using a custom Proxy URL, and stripped trailing slashes automatically.
+- **Network & Concurrency Hardening:** Fixed timeout vs. skip-abort distinction, eliminated cross-request abort controller race conditions, deduplicated in-flight searches, prevented API spam on pause/resume for uncredited tracks, and ensured stale credits clear immediately on ads, podcasts, or disabled local files.
+- **Smarter Genius Matching:** Added candidate scoring (studio versions outscore live/acoustic/slowed/demo hits), Genius Translation rejection, `primary_artists` / `artist_names` collab matching, Russian `ё`/`е` equivalence, zero-width character cleanup, and short-title/short-artist false-positive guards.
+- **Settings UI & Localization Upgrade:** Replaced unsupported CEF `window.prompt()` with an inline Restore Backup panel, added Show/Hide token toggle, Clear Cache button with counter, modern toggle switches, and complete EN/RU localization.
+- **Safe IndexedDB Handling:** Reuses/closes IndexedDB handles cleanly and only syncs to `spicetify-marketplace` DB if it already exists without hardcoding schema versions.
+- **Direct Test Suite Integration:** Updated `test-matching.js` to import directly from `genius-producers.js` with full unit and mock-DOM coverage for Spotify 1.3.8+ and legacy layouts.
+
 ## 1.1.1
 - **Instant Auto-Detection:** Eliminated negative cache poisoning so songs are never permanently locked out from automatic searches.
 - **Cache Sanitization:** Automatic startup cleanup of corrupted/empty cache entries from earlier versions.

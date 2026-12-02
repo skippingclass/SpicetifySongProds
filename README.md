@@ -1,6 +1,6 @@
 # Genius Producers
 
-Shows track producers above the song title in the Spotify player using the Genius API. The extension uses strict title/artist matching to avoid displaying incorrect credits for remixed, live, or similarly named tracks.
+Shows track producers directly in the Spotify player bar using the Genius API. Supports modern Spotify (`1.3.8+` Now Playing Widget v2) as well as legacy layouts, using strict title/artist matching to avoid displaying incorrect credits for remixed, live, or similarly named tracks.
 
 ![Genius Producers Preview](assets/preview.gif)
 
@@ -34,12 +34,13 @@ You can access the settings by clicking your profile picture and selecting **Gen
 - **Enable Extension:** Toggle the extension on or off.
 - **Disable on local files:** By default, the extension won't search for local files to avoid inaccurate matches. You can toggle this on or off.
 - **Position in Player:** Choose where to display producer credits:
-  - *Between title & artist* (Default)
+  - *Below artist name* (Default)
+  - *Between title & artist*
   - *Above track title*
-  - *Below artist name*
 - **Language:** Choose between English and Russian (or Auto).
-- **Genius API Access Token:** Paste your token here. The extension utilizes a multi-tiered storage engine (IndexedDB + Spicetify Marketplace DB + LocalStorage) to keep your token safe across Spotify and Spicetify updates.
-- **Copy Backup / Restore Backup:** Export or restore your settings in one click.
+- **Genius API Access Token:** Paste your token here (includes a Show/Hide toggle). The extension utilizes a multi-tiered storage engine (IndexedDB + Spicetify Marketplace DB + LocalStorage) to keep your token safe across Spotify and Spicetify updates.
+- **Copy Backup / Restore Backup:** Export or restore your settings in one click using the built-in backup panel.
+- **Clear Cache:** Clears locally cached producer credits so tracks are freshly re-fetched from Genius.
 - **Proxy URL (Optional):** If your network or ISP restricts access to `genius.com`, provide a custom proxy URL.
 
 ### Permanent Token Fallback (Optional)

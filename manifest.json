@@ -1,7 +1,7 @@
 [
   {
     "name": "Genius Producers",
-    "description": "Shows track producers above the song title using the Genius API, with strict title/artist matching to avoid mismatched credits.",
+    "description": "Shows track producers in the Spotify player bar using the Genius API, with strict title/artist matching and configurable placement.",
     "preview": "assets/preview.gif",
     "main": "genius-producers.js",
     "readme": "README.md",
